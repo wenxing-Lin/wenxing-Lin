@@ -80,9 +80,13 @@ def load_projects(folder, remote):
             rows.append(normalize(pr,path.stem))
         except (KeyError, ValueError, TypeError, AttributeError) as e:
             raise ValueError(f'{path} — {e}') from e
+    # A withdrawn manual entry must not return on the next GitHub Topics sync.
+    blocked = {p.read_text(encoding="utf-8").strip() for p in
+               (Path(folder) / ".withdrawn").glob("*.txt")}
     ids={pr['slug'] for pr in rows}
     for pr in remote:
-        if pr['slug'] not in ids and project_key(pr['url']) not in known:
+        key=project_key(pr['url'])
+        if pr['slug'] not in ids and key not in known and key not in blocked:
             rows.append(normalize(pr.copy(),pr['slug']))
     # Undated records retain the order of the existing project archive.
     legacy=['vision','phase','labels']

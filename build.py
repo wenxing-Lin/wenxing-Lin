@@ -148,7 +148,8 @@ hero=f'''<section class="intro"><h1>Wenxing Lin</h1>
     <div class="social">{link(GH,icon("github",18)+"GitHub")}{link("feed.xml",icon("rss",17)+"RSS")}</div>
     <a class="land-link" href="lab.html#wave" aria-label="进入波面实验" title="波面实验">{panorama}</a></section>'''
 featured = section('精选项目','projects.html','全部项目')+''.join(work) if work else ''
-page('index','Wenxing Lin',hero+featured+section('最近在写','notes.html','全部文章')+''.join(front[:3]))
+recent = section('最近在写','notes.html','全部文章')+''.join(front[:3]) if front else ''
+page('index','Wenxing Lin',hero+featured+recent)
 page('notes','文章 · Wenxing Lin','<h1>文章</h1><div class="note-list">'+''.join(rows)+'</div>','notes')
 page('projects','项目 · Wenxing Lin','<h1>项目</h1>'+''.join(project_list)+link(GH+'?tab=repositories','所有公开仓库',True),'projects')
 model_data=json.dumps(models,ensure_ascii=False).replace('<',r'\u003c')
@@ -166,6 +167,7 @@ page('about','关于 · Wenxing Lin',f'''<article><h1>关于我</h1><div class="
 
 # Build both the native Markdown and an offline approximation for review.
 profile=Path('profile/template.md').read_text(encoding='utf8').replace('{{url}}',HOME)
+profile=profile.replace('{{recent}}','### 最近在写' if latest else '')
 profile=profile.replace('{{posts}}','\n'.join(latest[:3])).replace('{{work}}',('### 公开项目\n\n'+'\n\n'.join(gh_projects)) if gh_projects else '')
 if HOME_CHARTS and any(note[1]=='phase' for note in notes):
     cards = ''.join(f'<a href="{HOME}phase.html?L={v}#circuit"><img src="assets/l{v}.svg" width="32%" alt="L = {float(v):.3f} 的二维相图"></a>' for v in ('0.035','0.050','0.060'))
