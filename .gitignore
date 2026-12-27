@@ -1,0 +1,11 @@
+/.cache/
+/dist/
+/drafts/
+/__pycache__/
+/profile/README.md
+/profile/assets/
+/site/*.html
+/site/assets/
+/site/feed.xml
+*.pyc
+*.tmp

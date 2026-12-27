@@ -1,0 +1,23 @@
+#sequence{font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;margin:28px auto 32px;color:var(--ink);border-block:1px solid var(--line);padding:20px 0}
+#sequence .seq-control,#sequence .seq-key,#sequence .seq-timeline,#sequence .seq-timeline>div>div{display:flex;align-items:center}
+#sequence .seq-control{justify-content:space-between}
+#sequence .seq-control strong{font-size:16px}
+#sequence button{padding:7px 14px;color:var(--muted);border-bottom:2px solid transparent}
+#sequence button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+#sequence .seq-timeline{gap:12px;margin:24px 0 16px}
+#sequence .seq-timeline>div{flex:1;text-align:center;min-width:0}
+#sequence .seq-timeline>div>div{gap:3px}
+#sequence b{display:block;flex:1;padding:11px 0;font:17px/1.6 var(--mono);background:var(--shade)}
+#sequence b:first-child,#sequence b:last-child{color:var(--muted)}
+#sequence .is-match b:not(:first-child,:last-child){color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
+#sequence .seq-timeline span{display:block;margin-top:8px;color:var(--muted);font-size:13px}
+#sequence .seq-key{gap:20px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+#sequence output{display:block;font-size:15px;margin-top:12px;font-weight:600}
+@media(max-width:620px){
+ #sequence .seq-timeline{display:grid}
+ #sequence .seq-timeline>div{display:flex;align-items:center;gap:12px}
+ #sequence .seq-timeline>div>div{flex:1}
+ #sequence b{padding:6px 0}
+ #sequence .seq-timeline span{margin:0}
+ #sequence .seq-key{gap:10px}
+}

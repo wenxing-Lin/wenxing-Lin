@@ -1,0 +1,22 @@
+{
+  "status": "listed",
+  "name": "Retinopathy",
+  "url": "https://github.com/wenxing-Lin/Diabetic-Retinopathy-Testing",
+  "tech": "PyTorch",
+  "summary": "眼底图像分类与 ResNet-18 微调",
+  "details": "从 ImageFolder 读取眼底图像，保存双向类别映射，再用 Adam 优化 ResNet-18 的全连接层。两份 Notebook 分别记录输入管线与训练过程。",
+  "icon": "labels",
+  "refs": {
+    "输入管线": "https://github.com/wenxing-Lin/Diabetic-Retinopathy-Testing/blob/main/【1】inputpipline.ipynb",
+    "训练过程": "https://github.com/wenxing-Lin/Diabetic-Retinopathy-Testing/blob/main/【2】Training_process.ipynb"
+  },
+  "post": "labels",
+  "model": {
+    "kind": "resnet18",
+    "title": "ResNet-18",
+    "task": "眼底图像分类",
+    "input": 256,
+    "classes": 5,
+    "source": "https://github.com/wenxing-Lin/Diabetic-Retinopathy-Testing/blob/main/【2】Training_process.ipynb"
+  }
+}

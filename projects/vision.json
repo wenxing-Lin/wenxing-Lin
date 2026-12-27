@@ -1,0 +1,15 @@
+{
+  "status": "listed",
+  "name": "K230 · YOLOv12",
+  "url": "https://github.com/wenxing-Lin/k230-YOLOv12/tree/localDev",
+  "tech": "Python",
+  "summary": "YOLOv12n 检测验证与预测框对照",
+  "details": "用 yolov12n.pt 做检测验证。开发分支保存了三批标注与预测对照图，以及 PR、F1 曲线。val13 的 PR 图记录了全类别 mAP@0.5 为 55.5%，未提供板端测速。",
+  "icon": "vision",
+  "refs": {
+    "验证脚本": "https://github.com/wenxing-Lin/k230-YOLOv12/blob/localDev/src/testEnv.py",
+    "PR 曲线": "https://github.com/wenxing-Lin/k230-YOLOv12/blob/localDev/runs/detect/val13/PR_curve.png",
+    "标注与预测": "https://github.com/wenxing-Lin/k230-YOLOv12/tree/localDev/runs/detect/val13"
+  },
+  "post": "boxes"
+}

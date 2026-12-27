@@ -1,0 +1,143 @@
+#instrument {
+  --ins-orange:#fa4c19;
+  --ins-mono:"SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+  margin-inline:auto;
+  container-type:inline-size;
+  width:100%;
+  max-width:1280px;
+  color:inherit;
+}
+#instrument * { box-sizing:border-box }
+#instrument button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  min-width:44px;
+  min-height:44px;
+  cursor:pointer;
+  padding:0;
+  background:none;
+  color:inherit;
+  font:inherit;
+  border-radius:0;
+  transition:color .17s, opacity .17s;
+}
+#instrument button:focus-visible, #instrument input:focus-visible, #instrument canvas:focus-visible {
+  outline:2px solid var(--ins-orange);
+  outline-offset:2px
+}
+#instrument canvas:focus-visible{outline-offset:-3px}
+#instrument svg { display:block; flex-shrink:0 }
+#instrument .ins-tools, #instrument .ins-selector,
+#instrument .ins-param, #instrument .ins-transport,
+#instrument .ins-caption, #instrument .ins-help {
+  display:flex;
+  align-items:center;
+}
+#instrument .ins-tools {
+  gap:12px;
+  justify-content:space-between;
+  padding-block:0 12px;
+}
+#instrument .ins-selector {gap:clamp(16px,4cqw,52px)}
+#instrument .ins-selector button {
+  min-height:46px;
+  gap:9px;
+  font-size:16px;
+  position:relative;
+  opacity:.65;
+}
+#instrument .ins-selector span {
+  font:12px var(--ins-mono);
+}
+#instrument .ins-selector button[aria-pressed=true] {
+  opacity:1;
+  font-weight:600;
+}
+#instrument .ins-selector button[aria-pressed=true] span { color:var(--ins-orange); }
+#instrument .ins-selector button[aria-pressed=true]::after{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:0;
+  left:0;
+  border-bottom:2px solid var(--ins-orange);
+}
+#instrument .ins-param {
+  gap:16px;
+  font-size:14px;
+}
+#instrument .ins-param input {
+  --track:linear-gradient(to right,var(--ins-orange) 0 var(--fill), rgb(140 140 140 / 48%) var(--fill) 100%);
+  appearance:none;
+  -webkit-appearance:none;
+  background:transparent;
+  margin:0;
+  width:clamp(132px,18cqw,240px);
+  height:44px;
+  padding:0;
+  cursor:pointer;
+}
+#instrument .ins-param input::-webkit-slider-runnable-track {height:3px;background:var(--track)}
+#instrument .ins-param input::-moz-range-track {height:3px;background:var(--track)}
+#instrument .ins-param input::-webkit-slider-thumb {
+  appearance:none;
+  width:15px; height:15px; margin-top:-6px;
+  background:var(--ins-orange); border-radius:50%;
+}
+#instrument .ins-param input::-moz-range-thumb {width:15px;height:15px;border:0;background:var(--ins-orange);border-radius:50%}
+#instrument .ins-param output { font:14px var(--ins-mono); width:4ch }
+#instrument .ins-stage {
+  --inset:clamp(18px,2.75cqw,36px);
+  width:100%;
+  height:clamp(460px,50cqw,660px);
+  background:#101010;
+  position:relative;
+  color:#f7f6f2;
+  line-height:1;
+}
+#instrument canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#instrument canvas:active {cursor:grabbing}
+#instrument .ins-caption, #instrument .ins-help, #instrument .ins-save, #instrument .ins-transport {
+  position:absolute;
+  min-height:44px;
+  gap:9px;
+  font-size:13px;
+}
+#instrument .ins-caption, #instrument .ins-help {
+  left:var(--inset); pointer-events:none;
+}
+#instrument .ins-caption {
+  top:calc(var(--inset) - 12px);
+  font-family:var(--ins-mono);
+  font-size:13px;
+  letter-spacing:.01em;
+}
+#instrument .ins-caption:before {content:"";width:7px;height:7px;background:var(--ins-orange);border-radius:50%}
+#instrument .ins-help {
+  bottom:calc(var(--inset) - 8px); color:#b0afa9;
+}
+#instrument .ins-transport {bottom:calc(var(--inset) - 10px);right:calc(var(--inset) - 6px)}
+#instrument .ins-save {top:calc(var(--inset) - 12px);right:var(--inset);font:13px var(--ins-mono)}
+#instrument .ins-save svg {width:17px;height:17px}
+#instrument .ins-play {border:1px solid #696964;border-radius:50%}
+#instrument #ins-instructions {
+  width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+@media (hover:hover){
+  #instrument button:hover { color:var(--ins-orange); opacity:1 }
+}
+@container (width < 640px) {
+  #instrument .ins-tools {display:block;padding-bottom:6px}
+  #instrument .ins-selector {justify-content:space-between;gap:8px}
+  #instrument .ins-selector button {font-size:15px;gap:6px}
+  #instrument .ins-param {justify-content:space-between;padding-top:4px}
+  #instrument .ins-param input {width:0;flex:1}
+  #instrument .ins-stage {height:clamp(355px,114cqw,520px)}
+  #instrument .ins-help, #instrument .ins-caption, #instrument .ins-save {font-size:12px}
+  #instrument .ins-transport {gap:3px;bottom:10px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  #instrument button {transition:none}
+}

@@ -1,0 +1,15 @@
+{
+  "status": "listed",
+  "name": "Matlab_Chaos",
+  "url": "https://github.com/wenxing-Lin/Matlab_Chaos",
+  "tech": "MATLAB",
+  "summary": "非线性电路的相轨迹与分岔图",
+  "details": "用 ode45 求解三状态电路方程，分别绘制三维轨迹和二维投影。分岔脚本在 0.027 到 0.07 之间取 200 个电感值，逐次提取波形峰值。",
+  "icon": "phase",
+  "refs": {
+    "状态方程": "https://github.com/wenxing-Lin/Matlab_Chaos/blob/master/5.系统相图/wenjie.m",
+    "三维相图": "https://github.com/wenxing-Lin/Matlab_Chaos/blob/master/5.系统相图/sanwei_ok.m",
+    "分岔扫描": "https://github.com/wenxing-Lin/Matlab_Chaos/blob/master/7.分岔图/yzq_fencha_1_f.m"
+  },
+  "post": "phase"
+}
